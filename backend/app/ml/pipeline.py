@@ -95,6 +95,7 @@ def run_text_import(
 def load_image(path: str) -> np.ndarray:
     """RGB pixels, upright (phone EXIF rotation applied), at most MAX_SIDE on the long side."""
     with Image.open(path) as img:
+        img.draft("RGB", (MAX_SIDE, MAX_SIDE))  # JPEG: decode at reduced size, not all 12 MP
         img = ImageOps.exif_transpose(img).convert("RGB")
         img.thumbnail((MAX_SIDE, MAX_SIDE))
         return np.asarray(img)

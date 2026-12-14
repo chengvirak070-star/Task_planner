@@ -49,6 +49,12 @@ class PaddlePrinted:
             # Paddle 3.3's oneDNN backend raises NotImplementedError at predict time with these
             # models (seen on Windows and on Render's Linux). Off everywhere; it also saves memory.
             enable_mkldnn=False,
+            # Memory on a 512 MB server: the text finder works on at most 736 px (full-size
+            # photos peaked at ~890 MB, this at ~460 MB, and is 4x faster); lines are then read
+            # from the full image one at a time, so small screenshot text stays sharp.
+            text_det_limit_type="max",
+            text_det_limit_side_len=DETECT_SIDE,
+            text_recognition_batch_size=1,
         )
         self._lock = threading.Lock()  # one prediction at a time on our single CPU server
 
@@ -145,6 +151,7 @@ def set_printed_ocr(engine: PrintedOcr | None) -> None:
         _engine, _engine_tried = engine, True
 
 
+DETECT_SIDE = 736  # PaddleOCR text finder input size, long side
 COLUMN_GAP = 1.5  # a gap wider than this many line heights starts a new piece of text
 
 
