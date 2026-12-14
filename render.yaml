@@ -5,6 +5,7 @@ services:
     name: study-planner-api
     runtime: docker
     plan: free
+    region: singapore            # near Phnom Penh and the Supabase database
     dockerfilePath: ./deploy/Dockerfile
     dockerContext: .
     healthCheckPath: /health
