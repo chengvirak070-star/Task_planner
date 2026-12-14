@@ -1,0 +1,32 @@
+# Local dev: backend + bot. The database is Supabase (DATABASE_URL in .env).
+# For an offline Postgres instead, run:  docker compose --profile localdb up
+# and set DATABASE_URL=postgresql://planner:planner@db:5432/planner in .env
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/weights:/srv/backend/weights
+
+  bot:
+    build: ./bot
+    # Only what the bot needs: no database URL or Supabase service key.
+    # Values come from .env through compose variable substitution.
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      MINIAPP_URL: ${MINIAPP_URL}
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    profiles: ["localdb"]
+    environment:
+      POSTGRES_USER: planner
+      POSTGRES_PASSWORD: planner
+      POSTGRES_DB: planner
+    ports:
+      - "5432:5432"

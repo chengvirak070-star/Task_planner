@@ -1,0 +1,37 @@
+# Render Blueprint: New > Blueprint > pick this repository. Everything here is on the free plan.
+# Secrets marked sync: false are asked for when you create the Blueprint; nothing secret is in git.
+services:
+  - type: web
+    name: study-planner-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL          # Supabase > Connect > Session pooler (port 5432)
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: MINIAPP_URL           # the static site's https address below
+        sync: false
+      - key: DEFAULT_TZ
+        value: Asia/Phnom_Penh
+      - key: DETECT_WEIGHTS        # detect.onnx runs without torch; missing file = whole-image OCR
+        value: backend/weights/detect.onnx
+      - key: DETECT_WEIGHTS_URL    # optional: a direct download link to detect.onnx
+        sync: false
+
+  - type: web
+    name: study-planner-miniapp
+    runtime: static
+    rootDir: miniapp
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL          # the API's https address, e.g. https://study-planner-api.onrender.com
+        sync: false

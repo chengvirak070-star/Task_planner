@@ -1,0 +1,563 @@
+/* Colours follow Telegram's theme (light and dark) through the --tg-theme-* variables
+   the SDK sets. Primary stays #2563EB. UI rules: no toasts, no coloured tags,
+   no glowing buttons, text >= 14px, buttons >= 44px tall. */
+
+:root {
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --bg: var(--tg-theme-secondary-bg-color, #f3f4f6);
+  --surface: var(--tg-theme-section-bg-color, var(--tg-theme-bg-color, #ffffff));
+  --text: var(--tg-theme-text-color, #111827);
+  --hint: var(--tg-theme-hint-color, #6b7280);
+  --separator: var(--tg-theme-section-separator-color, rgba(127, 127, 127, 0.25));
+  --danger: var(--tg-theme-destructive-text-color, #dc2626);
+  --radius: 12px;
+  --tap: 44px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 4px 0 12px;
+  word-break: break-word;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---- layout ------------------------------------------------------------- */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.screen {
+  padding: 16px;
+}
+
+.screen.has-bottom-bar {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--separator);
+}
+
+.bottom-bar > * {
+  max-width: 608px;
+  margin: 0 auto;
+}
+
+.center-message {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+  color: var(--hint);
+}
+
+.section-head,
+.title-row,
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title-row h1 {
+  flex: 1;
+}
+
+/* ---- buttons ------------------------------------------------------------ */
+.btn {
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-weight: 500;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--separator);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn-text-danger {
+  margin-top: 8px;
+  background: none;
+  color: var(--danger);
+}
+
+.link-button {
+  min-height: var(--tap);
+  padding: 0 4px;
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.icon-button {
+  min-width: var(--tap);
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--hint);
+  font-size: 16px;
+}
+
+.dev-back {
+  min-height: var(--tap);
+  margin: 8px 8px 0;
+  padding: 0 8px;
+  background: none;
+  border: none;
+  color: var(--primary);
+}
+
+/* ---- cards and lists ---------------------------------------------------- */
+.card {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.task-list,
+.checklist,
+.subject-list,
+.step-edit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--tap);
+}
+
+.task-title {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.task-meta,
+.hint {
+  font-size: 14px;
+  color: var(--hint);
+}
+
+.overdue {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.is-done {
+  text-decoration: line-through;
+  color: var(--hint);
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--hint);
+}
+
+/* ---- home --------------------------------------------------------------- */
+.search {
+  margin-bottom: 12px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius);
+}
+
+.tab {
+  flex: 1;
+  min-height: var(--tap);
+  background: none;
+  border: none;
+  border-radius: 9px;
+  font-weight: 500;
+  color: var(--hint);
+}
+
+.tab.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.count {
+  font-weight: 400;
+}
+
+/* ---- done --------------------------------------------------------------- */
+.progress {
+  height: 8px;
+  margin-top: 10px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.2s;
+}
+
+/* ---- detail ------------------------------------------------------------- */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  align-items: center;
+  border-bottom: 1px solid var(--separator);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row > :last-child {
+  text-align: right;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+}
+
+.check-row input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+}
+
+.note-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---- form --------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.field label,
+.field legend,
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--hint);
+  padding: 0;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.field-row + .link-button {
+  margin: -12px 0 8px;
+}
+
+.field-row .field {
+  margin-bottom: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius);
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+/* Needs attention: an empty required title, or a field ML wasn't sure about. */
+.input[aria-invalid='true'] {
+  border: 2px solid var(--primary);
+}
+
+.import-note {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius);
+}
+
+.field-flag {
+  font-size: 14px;
+  color: var(--primary);
+}
+
+.field-row-note {
+  margin: -8px 0 12px;
+}
+
+.field-error {
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Chips are selectors, not tags: neutral, with a primary outline when chosen. */
+.chip {
+  min-height: var(--tap);
+  padding: 0 14px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: 22px;
+}
+
+.chip.is-active {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius);
+}
+
+.segment {
+  min-height: 40px;
+  background: none;
+  border: none;
+  border-radius: 9px;
+}
+
+.segment.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 500;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.add-row .input {
+  flex: 1;
+}
+
+.switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--separator);
+  border: none;
+  border-radius: 16px;
+  transition: background 0.15s;
+}
+
+.switch.is-on {
+  background: var(--primary);
+}
+
+.switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.switch.is-on .switch-knob {
+  transform: translateX(20px);
+}
+
+/* ---- overlays ----------------------------------------------------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px;
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.dialog p {
+  margin-bottom: 20px;
+  color: var(--hint);
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sheet-overlay {
+  align-items: flex-end;
+  padding: 0;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 640px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+}
+
+.subject-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  border-bottom: 1px solid var(--separator);
+}
+
+.sheet .add-row {
+  margin-top: 12px;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 16px 0;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  font-size: 14px;
+  background: var(--surface);
+}

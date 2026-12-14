@@ -1,0 +1,38 @@
+"""All user-facing bot text, in one place so Khmer can be added later."""
+
+WELCOME = (
+    "Hi {name}! I'm your Study Planner.\n\n"
+    "Send me homework as a text, a Teams screenshot, a PDF or a photo of your notes, "
+    "and I'll turn it into a task.\n\n"
+    "Tap Open Planner to see your tasks."
+)
+OPEN_PLANNER = "Open Planner"
+NO_MINIAPP_URL = "(The planner link isn't set up yet.)"
+
+# Imports (FR-08, FR-12)
+READING = "Reading…"
+COULD_NOT_READ = "Couldn't read this, tap Edit to type it."
+TOO_MANY = "You've sent 10 imports in the last hour. Please try again later."
+BACKEND_DOWN = "The planner isn't reachable right now. Please try again in a minute."
+SAVE = "Save"
+EDIT = "Edit"
+CANCEL = "Cancel"
+SUBJECT = "Subject"
+DUE = "Due"
+STATUS = "Status"
+STEPS = "Steps"
+NO_TITLE = "No title"
+NO_SUBJECT = "No subject"
+NO_DUE = "No due date"
+STATUS_TODO = "To do"
+STATUS_DONE = "Done (turned in)"
+FIELD_NAMES = {"title": "title", "due_at": "due date", "subject": "subject", "steps": "steps"}
+PLEASE_CHECK = "Please check the {fields}: tap Edit to fix."
+LOOKS_RIGHT = "Looks right? Tap Save."
+SAVED = "✓ Saved to your planner."
+CANCELLED = "Cancelled. Nothing was saved."
+ALREADY_HANDLED = "This card was already saved or cancelled."
+NEEDS_TITLE = "This task needs a title. Tap Edit to add one."
+SAVED_SHORT = "Saved"
+TOO_LARGE = "This file is over 20 MB. Please send a smaller one."
+UNSUPPORTED_IMAGE = "I can read JPEG, PNG and WebP images. Please send a screenshot or photo in one of those."
