@@ -10,7 +10,6 @@ runs from the app's startup, and later calls reuse the same engine.
 from __future__ import annotations
 
 import logging
-import platform
 import threading
 from dataclasses import dataclass
 from typing import Protocol
@@ -47,8 +46,9 @@ class PaddlePrinted:
             use_doc_orientation_classify=False,
             use_doc_unwarping=False,
             use_textline_orientation=False,
-            # Paddle 3.x's oneDNN backend crashes on Windows CPUs with these models.
-            enable_mkldnn=platform.system() != "Windows",
+            # Paddle 3.3's oneDNN backend raises NotImplementedError at predict time with these
+            # models (seen on Windows and on Render's Linux). Off everywhere; it also saves memory.
+            enable_mkldnn=False,
         )
         self._lock = threading.Lock()  # one prediction at a time on our single CPU server
 
@@ -110,9 +110,25 @@ def get_printed_ocr() -> PrintedOcr | None:
         return _engine
 
 
-def warm_up() -> None:
-    """Load the OCR models now, so the first student doesn't wait for them."""
-    get_printed_ocr()
+def warm_up(check: bool = False) -> None:
+    """Load the OCR models now, so the first student doesn't wait for them.
+
+    check=True also reads a small test image and raises if that fails. The Docker build uses it,
+    so a broken OCR setup fails the deploy instead of failing quietly on a student's photo.
+    """
+    engine = get_printed_ocr()
+    if not check:
+        return
+    if engine is None:
+        raise RuntimeError("no OCR engine could be loaded")
+    from PIL import Image, ImageDraw
+
+    img = Image.new("RGB", (320, 80), "white")
+    ImageDraw.Draw(img).text((10, 25), "Due Friday 5pm", fill="black", font_size=28)
+    lines = engine.read(np.asarray(img))
+    if not lines:
+        raise RuntimeError("OCR self-test read no text")
+    log.info("OCR self-test read: %s", " ".join(line.text for line in lines))
 
 
 def reset_printed_ocr() -> None:

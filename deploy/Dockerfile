@@ -13,5 +13,5 @@ COPY backend backend
 COPY bot bot
 COPY deploy/start.sh deploy/start.sh
 # Download the PaddleOCR models into the image, so a cold start does not fetch them.
-RUN cd backend && ML_PRELOAD=0 python -c "from app.ml import ocr; ocr.warm_up()"
+RUN cd backend && ML_PRELOAD=0 python -c "from app.ml import ocr; ocr.warm_up(check=True); print('OCR self-test passed')"
 CMD ["sh", "deploy/start.sh"]
